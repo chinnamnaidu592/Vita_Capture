@@ -1,0 +1,82 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id 'androidx.navigation.safeargs'
+    id 'de.undercouch.download'
+}
+
+android {
+    namespace 'com.example.vitacapture'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.vitacapture"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    androidResources {
+        noCompress 'tflite'
+    }
+}
+// import DownloadModels task
+project.ext.ASSET_DIR = projectDir.toString() + '/src/main/assets'
+project.ext.TEST_ASSETS_DIR = projectDir.toString() + '/src/androidTest/assets'
+
+// Download default models; if you wish to use your own models then
+// place them in the "assets" directory and comment out this line.
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    implementation libs.camera.view
+    // Navigation library
+    implementation libs.navigation.fragment.ktx
+    implementation libs.navigation.ui.ktx
+
+    implementation libs.recyclerview
+    implementation libs.material.v140
+    implementation libs.play.services.fitness
+
+    def camerax_version = "1.1.0-alpha06"
+
+    implementation libs.camera.core
+    implementation libs.camera.camera2
+    implementation libs.camera.lifecycle
+    implementation libs.camera.view.v100alpha28
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+       // Tensorflow lite dependencies
+    implementation libs.tensorflow.lite.task.vision
+    // Import the GPU delegate plugin Library for GPU inference
+    implementation libs.tensorflow.lite.gpu
+    implementation libs.tensorflow.lite.gpu.delegate.plugin
+    implementation libs.tensorflow.lite
+    implementation libs.tensorflow.lite.support
+
+    implementation 'com.github.yalantis:ucrop:2.2.8'
+
+}
